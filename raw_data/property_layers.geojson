@@ -1,0 +1,152 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "zone_id": "Z01",
+        "name": "Upper Slope",
+        "zone_type": "planting_zone",
+        "color": "#d97706",
+        "exposure": "Full Sun",
+        "soil": "Well-drained sandy loam"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-122.30540, 47.65520],
+            [-122.30495, 47.65520],
+            [-122.30495, 47.65498],
+            [-122.30540, 47.65498],
+            [-122.30540, 47.65520]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "zone_id": "Z02",
+        "name": "Footpath Border",
+        "zone_type": "planting_zone",
+        "color": "#16a34a",
+        "exposure": "Part Sun",
+        "soil": "Amended loam"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-122.30540, 47.65498],
+            [-122.30495, 47.65498],
+            [-122.30495, 47.65480],
+            [-122.30540, 47.65480],
+            [-122.30540, 47.65498]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "zone_id": "Z03",
+        "name": "Shaded Swale",
+        "zone_type": "planting_zone",
+        "color": "#0284c7",
+        "exposure": "Shade",
+        "soil": "Moist clay-loam"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-122.30540, 47.65480],
+            [-122.30495, 47.65480],
+            [-122.30495, 47.65464],
+            [-122.30540, 47.65464],
+            [-122.30540, 47.65480]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "zone_id": "PATH01",
+        "name": "Main Footpath",
+        "zone_type": "footpath",
+        "surface": "Crushed gravel"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [-122.30542, 47.65490],
+          [-122.30525, 47.65491],
+          [-122.30510, 47.65488],
+          [-122.30493, 47.65489]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "plant_id": "P001"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [-122.30531, 47.65511]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "plant_id": "P002"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [-122.30508, 47.65508]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "plant_id": "P003"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [-122.30522, 47.65472]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "plant_id": "P004"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [-122.30516, 47.65493]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "plant_id": "P005"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [-122.30519, 47.65513]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "plant_id": "P006"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [-122.30530, 47.65485]
+      }
+    }
+  ]
+}

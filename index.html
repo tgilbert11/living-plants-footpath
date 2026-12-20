@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Living Plants Footpath — Native Plant Map</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌿</text></svg>"
+    />
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div id="map" aria-label="Interactive native plant landscaping map"></div>
+
+    <aside class="control-panel" aria-label="Map controls">
+      <header class="panel-header">
+        <div>
+          <h1 class="panel-title">Living Plants Footpath</h1>
+          <p class="panel-subtitle" id="plant-count">Loading plants…</p>
+        </div>
+      </header>
+
+      <section class="control-section" aria-labelledby="season-heading">
+        <h2 id="season-heading" class="section-label">Season</h2>
+        <div class="season-toggle" role="group" aria-label="Season selector">
+          <button type="button" class="season-btn" data-season="winter">
+            Winter
+          </button>
+          <button type="button" class="season-btn active" data-season="spring" aria-pressed="true">
+            Spring
+          </button>
+          <button type="button" class="season-btn" data-season="summer">
+            Summer
+          </button>
+          <button type="button" class="season-btn" data-season="fall">
+            Fall
+          </button>
+        </div>
+      </section>
+
+      <section class="control-section" aria-labelledby="status-heading">
+        <h2 id="status-heading" class="section-label">Plant Status</h2>
+        <div class="status-filters">
+          <label class="status-item">
+            <input type="checkbox" name="status" value="Alive" checked />
+            <span class="status-swatch swatch-alive"></span>
+            <span>Alive</span>
+          </label>
+          <label class="status-item">
+            <input type="checkbox" name="status" value="Planned/Seeded" checked />
+            <span class="status-swatch swatch-planned"></span>
+            <span>Planned / Seeded</span>
+          </label>
+          <label class="status-item">
+            <input type="checkbox" name="status" value="Dead" checked />
+            <span class="status-swatch swatch-dead"></span>
+            <span>Dead</span>
+          </label>
+        </div>
+      </section>
+    </aside>
+
+    <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>

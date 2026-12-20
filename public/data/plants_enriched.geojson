@@ -1,0 +1,143 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "plant_id": "P001",
+        "species_id": "ceanothus_thyrsiflorus",
+        "common_name": "Blueblossom Ceanothus",
+        "scientific_name": "Ceanothus thyrsiflorus",
+        "status": "Alive",
+        "zone": "Upper Slope",
+        "propagation_type": "Container (1 gal)",
+        "source": "Local Native Nursery",
+        "planted_date": "2024-10-15",
+        "notes": "Thriving in full sun along north footpath",
+        "has_custom_icon": true
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -122.30531,
+          47.65511
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "plant_id": "P002",
+        "species_id": "ceanothus_thyrsiflorus",
+        "common_name": "Blueblossom Ceanothus",
+        "scientific_name": "Ceanothus thyrsiflorus",
+        "status": "Alive",
+        "zone": "Upper Slope",
+        "propagation_type": "Container (1 gal)",
+        "source": "Local Native Nursery",
+        "planted_date": "2024-10-15",
+        "notes": "Slightly shaded by cedar fence",
+        "has_custom_icon": true
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -122.30508,
+          47.65508
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "plant_id": "P003",
+        "species_id": "polystichum_munitum",
+        "common_name": "Western Sword Fern",
+        "scientific_name": "Polystichum munitum",
+        "status": "Alive",
+        "zone": "Shaded Swale",
+        "propagation_type": "Division",
+        "source": "On-site transplant",
+        "planted_date": "2024-11-02",
+        "notes": "Mulched with deciduous leaf litter",
+        "has_custom_icon": false
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -122.30522,
+          47.65472
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "plant_id": "P004",
+        "species_id": "ribes_sanguineum",
+        "common_name": "Red-flowering Currant",
+        "scientific_name": "Ribes sanguineum",
+        "status": "Planned/Seeded",
+        "zone": "Footpath Border",
+        "propagation_type": "Bare root",
+        "source": "Conservation District Sale",
+        "planted_date": "2025-02-10",
+        "notes": "Staked for early spring planting",
+        "has_custom_icon": false
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -122.30516,
+          47.65493
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "plant_id": "P005",
+        "species_id": "lupinus_bicolor",
+        "common_name": "Miniature Lupine",
+        "scientific_name": "Lupinus bicolor",
+        "status": "Dead",
+        "zone": "Upper Slope",
+        "propagation_type": "Direct seed",
+        "source": "Native Seed Co",
+        "planted_date": "2024-03-20",
+        "notes": "Germinated well; died back after dry summer",
+        "has_custom_icon": false
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -122.30519,
+          47.65513
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "plant_id": "P006",
+        "species_id": "arctostaphylos_uva_ursi",
+        "common_name": "Kinnikinnick",
+        "scientific_name": "Arctostaphylos uva-ursi",
+        "status": "Alive",
+        "zone": "Footpath Border",
+        "propagation_type": "Cutting",
+        "source": "Backyard propagation",
+        "planted_date": "2024-09-28",
+        "notes": "Spreading nicely along stone edging",
+        "has_custom_icon": false
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -122.3053,
+          47.65485
+        ]
+      }
+    }
+  ]
+}

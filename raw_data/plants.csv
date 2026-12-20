@@ -1,0 +1,7 @@
+plant_id,species_id,common_name,scientific_name,status,zone,propagation_type,source,planted_date,notes
+P001,ceanothus_thyrsiflorus,Blueblossom Ceanothus,Ceanothus thyrsiflorus,Alive,Upper Slope,Container (1 gal),Local Native Nursery,2024-10-15,Thriving in full sun along north footpath
+P002,ceanothus_thyrsiflorus,Blueblossom Ceanothus,Ceanothus thyrsiflorus,Alive,Upper Slope,Container (1 gal),Local Native Nursery,2024-10-15,Slightly shaded by cedar fence
+P003,polystichum_munitum,Western Sword Fern,Polystichum munitum,Alive,Shaded Swale,Division,On-site transplant,2024-11-02,Mulched with deciduous leaf litter
+P004,ribes_sanguineum,Red-flowering Currant,Ribes sanguineum,Planned/Seeded,Footpath Border,Bare root,Conservation District Sale,2025-02-10,Staked for early spring planting
+P005,lupinus_bicolor,Miniature Lupine,Lupinus bicolor,Dead,Upper Slope,Direct seed,Native Seed Co,2024-03-20,Germinated well; died back after dry summer
+P006,arctostaphylos_uva_ursi,Kinnikinnick,Arctostaphylos uva-ursi,Alive,Footpath Border,Cutting,Backyard propagation,2024-09-28,Spreading nicely along stone edging
