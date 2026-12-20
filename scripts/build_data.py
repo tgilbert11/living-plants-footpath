@@ -208,6 +208,7 @@ def main() -> int:
     icons_dir = repo_root / "public" / "icons"
     out_zones_path = repo_root / "public" / "data" / "zones.geojson"
     out_plants_path = repo_root / "public" / "data" / "plants_enriched.geojson"
+    out_unplaced_path = repo_root / "public" / "data" / "unplaced_plants.json"
     out_schema_path = repo_root / "public" / "data" / "schema.json"
 
     if not raw_geojson_path.exists():
@@ -292,14 +293,23 @@ def main() -> int:
             extra,
         )
 
+    unplaced_plants = []
+    for pid in unmatched_csv_ids:
+        row = dict(plants_by_id[pid])
+        raw_status = row.get(status_col, "")
+        row[status_group_field] = resolve_status_group(raw_status, status_rules)
+        unplaced_plants.append(row)
+
     write_json(out_zones_path, {"type": "FeatureCollection", "features": zone_features})
     write_json(out_plants_path, {"type": "FeatureCollection", "features": plant_features})
+    write_json(out_unplaced_path, {"plants": unplaced_plants})
     write_json(out_schema_path, schema)
 
     logger.info(
-        "Loaded %d CSV row(s); matched %d point feature(s)",
+        "Loaded %d CSV row(s); matched %d point feature(s); %d unplaced",
         len(plants_by_id),
         len(matched_plant_ids),
+        len(unplaced_plants),
     )
     logger.info(
         "Built %d zone feature(s) -> %s",
@@ -311,6 +321,7 @@ def main() -> int:
         len(plant_features),
         out_plants_path.relative_to(repo_root),
     )
+    logger.info("Built %d unplaced plant(s) -> %s", len(unplaced_plants), out_unplaced_path.relative_to(repo_root))
     logger.info("Copied schema -> %s", out_schema_path.relative_to(repo_root))
     return 0
 
