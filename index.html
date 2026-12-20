@@ -17,68 +17,98 @@
   <body>
     <div id="map" aria-label="Interactive native plant landscaping map"></div>
 
-    <aside class="control-panel" aria-label="Map controls">
+    <aside id="control-panel" class="control-panel" aria-label="Map controls">
       <header class="panel-header">
         <div>
           <h1 class="panel-title">Living Plants Footpath</h1>
           <p class="panel-subtitle" id="plant-count">Loading plants…</p>
         </div>
+        <button
+          type="button"
+          id="toggle-panel-btn"
+          class="panel-collapse-btn"
+          aria-expanded="true"
+          aria-controls="panel-body"
+          title="Collapse menu"
+        >
+          ▾
+        </button>
       </header>
 
-      <section class="control-section" aria-labelledby="season-heading">
-        <h2 id="season-heading" class="section-label">Season</h2>
-        <div class="season-toggle" role="group" aria-label="Season selector">
-          <button type="button" class="season-btn" data-season="winter">
-            Winter
-          </button>
-          <button type="button" class="season-btn active" data-season="spring" aria-pressed="true">
-            Spring
-          </button>
-          <button type="button" class="season-btn" data-season="summer">
-            Summer
-          </button>
-          <button type="button" class="season-btn" data-season="fall">
-            Fall
-          </button>
-        </div>
-      </section>
+      <div id="panel-body" class="panel-body">
+        <section class="control-section" aria-labelledby="season-heading">
+          <h2 id="season-heading" class="section-label">Season</h2>
+          <div class="season-toggle" role="group" aria-label="Season selector">
+            <button type="button" class="season-btn" data-season="winter">
+              Winter
+            </button>
+            <button type="button" class="season-btn active" data-season="spring" aria-pressed="true">
+              Spring
+            </button>
+            <button type="button" class="season-btn" data-season="summer">
+              Summer
+            </button>
+            <button type="button" class="season-btn" data-season="fall">
+              Fall
+            </button>
+          </div>
+        </section>
 
-      <section class="control-section" aria-labelledby="status-heading">
-        <h2 id="status-heading" class="section-label">Plant Status</h2>
-        <div class="status-filters">
-          <label class="status-item">
-            <input type="checkbox" name="status" value="Alive" checked />
-            <span class="status-swatch swatch-alive"></span>
-            <span>Alive</span>
-          </label>
-          <label class="status-item">
-            <input type="checkbox" name="status" value="Planned/Seeded" checked />
-            <span class="status-swatch swatch-planned"></span>
-            <span>Planned / Seeded</span>
-          </label>
-          <label class="status-item">
-            <input type="checkbox" name="status" value="Dead" checked />
-            <span class="status-swatch swatch-dead"></span>
-            <span>Dead</span>
-          </label>
-        </div>
-      </section>
+        <section class="control-section" aria-labelledby="size-heading">
+          <h2 id="size-heading" class="section-label">Plant Size</h2>
+          <div class="size-toggle" role="group" aria-label="Plant size selector">
+            <button type="button" class="size-btn active" data-size="current" aria-pressed="true">
+              Current Size
+            </button>
+            <button type="button" class="size-btn" data-size="full" aria-pressed="false">
+              Full Size
+            </button>
+          </div>
+        </section>
 
-      <section class="control-section add-mode-section">
-        <button type="button" id="toggle-gps-mode" class="add-mode-btn" aria-pressed="false">
-          Find GPS Coordinates
-        </button>
+        <section class="control-section" aria-labelledby="status-heading">
+          <h2 id="status-heading" class="section-label">Plant Status</h2>
+          <div class="status-filters">
+            <label class="status-item">
+              <input type="checkbox" name="status" value="Alive" checked />
+              <span class="status-swatch swatch-alive"></span>
+              <span>Alive</span>
+            </label>
+            <label class="status-item">
+              <input type="checkbox" name="status" value="Planned/Seeded" checked />
+              <span class="status-swatch swatch-planned"></span>
+              <span>Planned / Seeded</span>
+            </label>
+            <label class="status-item">
+              <input type="checkbox" name="status" value="Dead" checked />
+              <span class="status-swatch swatch-dead"></span>
+              <span>Dead</span>
+            </label>
+          </div>
+        </section>
 
-        <div id="find-gps-box" class="gps-drawer" hidden>
-          <p class="add-hint">Click anywhere on the map to get its GPS coordinates.</p>
-          <div id="gps-result" class="coords-box" hidden>
-            <div class="coords-row">
-              <code id="gps-coords-text"></code>
-              <button type="button" id="copy-gps-btn" class="mini-btn">Copy</button>
+        <section class="control-section add-mode-section">
+          <button type="button" id="toggle-gps-mode" class="add-mode-btn" aria-pressed="false">
+            Find GPS Coordinates
+          </button>
+
+          <div id="find-gps-box" class="gps-drawer" hidden>
+            <p class="add-hint">Tap anywhere on the map (or drag the pin) to get GPS coordinates.</p>
+            <div id="gps-result" class="coords-box" hidden>
+              <div class="coords-row">
+                <input
+                  type="text"
+                  id="gps-coords-text"
+                  class="coords-input"
+                  readonly
+                  aria-label="Selected GPS coordinates"
+                />
+                <button type="button" id="copy-gps-btn" class="mini-btn">Copy</button>
+              </div>
             </div>
           </div>
-        </div>
-      </section>
+        </section>
+      </div>
     </aside>
 
     <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>

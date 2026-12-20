@@ -19,6 +19,8 @@
         "current_size_dia_m": "0.1",
         "full_size_dia_m": "0.2",
         "status_group": "Living",
+        "current_size_m": 0.1,
+        "full_size_m": 0.2,
         "species_id": "bigflower_agoseris",
         "has_custom_icon": false
       },
@@ -48,6 +50,8 @@
         "current_size_dia_m": "",
         "full_size_dia_m": "2",
         "status_group": "Dead",
+        "current_size_m": 0.35,
+        "full_size_m": 2.0,
         "species_id": "bush_poppy",
         "has_custom_icon": false
       },
@@ -77,6 +81,8 @@
         "current_size_dia_m": "",
         "full_size_dia_m": "4",
         "status_group": "Living",
+        "current_size_m": 0.35,
+        "full_size_m": 4.0,
         "species_id": "california_flannelbush",
         "has_custom_icon": false
       },

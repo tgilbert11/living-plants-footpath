@@ -226,11 +226,78 @@ function buildPopupHtml(props, schema) {
   `;
 }
 
+let currentSizeMode = "current";
+
+function buildCircleRadiusExpression(sizeMode) {
+  const field = sizeMode === "full" ? "full_size_m" : "current_size_m";
+  const fallback = sizeMode === "full" ? 1.0 : 0.35;
+  const dia = ["coalesce", ["get", field], fallback];
+  return [
+    "interpolate",
+    ["linear"],
+    ["zoom"],
+    15,
+    ["max", 3.5, ["*", dia, 0.9]],
+    18,
+    ["max", 4.5, ["*", dia, 2.5]],
+    20,
+    ["max", 5.5, ["*", dia, 6.5]],
+    22,
+    ["max", 7.0, ["*", dia, 16.0]],
+  ];
+}
+
+function buildIconSizeExpression(sizeMode) {
+  const field = sizeMode === "full" ? "full_size_m" : "current_size_m";
+  const fallback = sizeMode === "full" ? 1.0 : 0.35;
+  const dia = ["coalesce", ["get", field], fallback];
+  return [
+    "interpolate",
+    ["linear"],
+    ["zoom"],
+    15,
+    ["max", 0.2, ["*", dia, 0.15]],
+    18,
+    ["max", 0.35, ["*", dia, 0.4]],
+    20,
+    ["max", 0.55, ["*", dia, 0.85]],
+    22,
+    ["max", 0.8, ["*", dia, 1.6]],
+  ];
+}
+
+function setSizeMode(map, mode) {
+  if (mode !== "current" && mode !== "full") return;
+  currentSizeMode = mode;
+
+  document.querySelectorAll(".size-btn").forEach((btn) => {
+    const isActive = btn.dataset.size === mode;
+    btn.classList.toggle("active", isActive);
+    btn.setAttribute("aria-pressed", String(isActive));
+  });
+
+  if (map.getLayer("plants-fallback")) {
+    map.setPaintProperty(
+      "plants-fallback",
+      "circle-radius",
+      buildCircleRadiusExpression(currentSizeMode)
+    );
+  }
+  if (map.getLayer("plants-symbols")) {
+    map.setLayoutProperty(
+      "plants-symbols",
+      "icon-size",
+      buildIconSizeExpression(currentSizeMode)
+    );
+  }
+}
+
 const map = new maplibregl.Map({
   container: "map",
   center: DEFAULT_CENTER,
   bounds: getSpanBounds(DEFAULT_CENTER, DEFAULT_SPAN_MILES),
   fitBoundsOptions: { padding: 0 },
+  clickTolerance: 12,
   maxZoom: 22,
   style: {
     version: 8,
@@ -347,19 +414,7 @@ map.on("load", async () => {
         ["!=", ["get", "has_custom_icon"], true],
       ],
       paint: {
-        "circle-radius": [
-          "interpolate",
-          ["linear"],
-          ["zoom"],
-          15,
-          3.5,
-          18,
-          6,
-          20,
-          10,
-          22,
-          16,
-        ],
+        "circle-radius": buildCircleRadiusExpression(currentSizeMode),
         "circle-color": buildStatusColorExpression(statuses),
         "circle-stroke-color": "#ffffff",
         "circle-stroke-width": 2,
@@ -379,19 +434,7 @@ map.on("load", async () => {
       ],
       layout: {
         "icon-image": ["concat", ["get", "species_id"], `_${currentSeason}`],
-        "icon-size": [
-          "interpolate",
-          ["linear"],
-          ["zoom"],
-          15,
-          0.25,
-          18,
-          0.55,
-          20,
-          1.0,
-          22,
-          1.6,
-        ],
+        "icon-size": buildIconSizeExpression(currentSizeMode),
         "icon-allow-overlap": true,
         "icon-ignore-placement": true,
       },
@@ -399,10 +442,31 @@ map.on("load", async () => {
 
     updatePlantCount();
 
+    // Collapsible control panel
+    const controlPanel = document.getElementById("control-panel");
+    const togglePanelBtn = document.getElementById("toggle-panel-btn");
+    const panelBody = document.getElementById("panel-body");
+    if (controlPanel && togglePanelBtn && panelBody) {
+      togglePanelBtn.addEventListener("click", () => {
+        const isCollapsed = controlPanel.classList.toggle("collapsed");
+        panelBody.hidden = isCollapsed;
+        togglePanelBtn.setAttribute("aria-expanded", String(!isCollapsed));
+        togglePanelBtn.textContent = isCollapsed ? "▸" : "▾";
+        togglePanelBtn.title = isCollapsed ? "Expand menu" : "Collapse menu";
+      });
+    }
+
     // Wire up season toggle
     document.querySelectorAll(".season-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
         setSeason(map, btn.dataset.season);
+      });
+    });
+
+    // Wire up plant size toggle (Current Size vs Full Size)
+    document.querySelectorAll(".size-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        setSizeMode(map, btn.dataset.size);
       });
     });
 
@@ -437,12 +501,21 @@ map.on("load", async () => {
       });
     }
 
-    // Simple Find GPS Coordinates mode
+    // Simple Find GPS Coordinates mode (desktop + mobile)
     const toggleGpsBtn = document.getElementById("toggle-gps-mode");
     const findGpsBox = document.getElementById("find-gps-box");
     const gpsResult = document.getElementById("gps-result");
     const gpsCoordsText = document.getElementById("gps-coords-text");
     const copyGpsBtn = document.getElementById("copy-gps-btn");
+
+    const updateGpsReadout = (lngLat) => {
+      const lng = Number(lngLat.lng.toFixed(6));
+      const lat = Number(lngLat.lat.toFixed(6));
+      if (gpsResult && gpsCoordsText) {
+        gpsCoordsText.value = `${lat}, ${lng}`;
+        gpsResult.hidden = false;
+      }
+    };
 
     if (toggleGpsBtn && findGpsBox) {
       toggleGpsBtn.addEventListener("click", () => {
@@ -464,32 +537,49 @@ map.on("load", async () => {
 
     map.on("click", (event) => {
       if (!gpsMode) return;
-      const lng = Number(event.lngLat.lng.toFixed(6));
-      const lat = Number(event.lngLat.lat.toFixed(6));
+      const { lng, lat } = event.lngLat;
 
       if (!gpsMarker) {
-        gpsMarker = new maplibregl.Marker({ color: "#06b6d4" })
+        gpsMarker = new maplibregl.Marker({ color: "#06b6d4", draggable: true })
           .setLngLat([lng, lat])
           .addTo(map);
+        gpsMarker.on("dragend", () => {
+          updateGpsReadout(gpsMarker.getLngLat());
+        });
       } else {
         gpsMarker.setLngLat([lng, lat]);
       }
 
-      if (gpsResult && gpsCoordsText) {
-        gpsCoordsText.textContent = `${lat}, ${lng}`;
-        gpsResult.hidden = false;
-      }
+      updateGpsReadout(event.lngLat);
     });
 
     if (copyGpsBtn && gpsCoordsText) {
       copyGpsBtn.addEventListener("click", async () => {
-        const text = gpsCoordsText.textContent || "";
+        const text = gpsCoordsText.value || "";
         if (!text) return;
-        await navigator.clipboard.writeText(text);
-        copyGpsBtn.textContent = "Copied!";
-        setTimeout(() => {
-          copyGpsBtn.textContent = "Copy";
-        }, 1400);
+
+        let copied = false;
+        if (navigator.clipboard && window.isSecureContext) {
+          try {
+            await navigator.clipboard.writeText(text);
+            copied = true;
+          } catch {
+            copied = false;
+          }
+        }
+        if (!copied) {
+          gpsCoordsText.focus();
+          gpsCoordsText.select();
+          gpsCoordsText.setSelectionRange(0, text.length);
+          copied = document.execCommand("copy");
+        }
+
+        if (copied) {
+          copyGpsBtn.textContent = "Copied!";
+          setTimeout(() => {
+            copyGpsBtn.textContent = "Copy";
+          }, 1400);
+        }
       });
     }
   } catch (err) {

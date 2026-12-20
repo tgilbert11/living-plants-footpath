@@ -262,6 +262,16 @@ def main() -> int:
                     raw_status = props.get(status_col, "")
                     props[status_group_field] = resolve_status_group(raw_status, status_rules)
 
+                    def parse_size(val: Any, fallback: float) -> float:
+                        try:
+                            num = float(str(val).strip())
+                            return num if num > 0 else fallback
+                        except (ValueError, TypeError):
+                            return fallback
+
+                    props["current_size_m"] = parse_size(props.get("current_size_dia_m"), 0.35)
+                    props["full_size_m"] = parse_size(props.get("full_size_dia_m"), 1.0)
+
                     if not props.get("species_id"):
                         raw_species = props.get(species_col, "")
                         props["species_id"] = slugify_species(raw_species)
