@@ -1,6 +1,16 @@
 const SEASONS = ["winter", "spring", "summer", "fall"];
-const DEFAULT_CENTER = [-122.30517, 47.65493];
-const DEFAULT_ZOOM = 19.2;
+const DEFAULT_CENTER = [-122.125, 37.25];
+const DEFAULT_SPAN_MILES = 0.5;
+
+function getSpanBounds([lon, lat], spanMiles) {
+  const halfMeters = (spanMiles * 1609.344) / 2;
+  const latDelta = halfMeters / 111320;
+  const lonDelta = halfMeters / (111320 * Math.cos((lat * Math.PI) / 180));
+  return [
+    [lon - lonDelta, lat - latDelta],
+    [lon + lonDelta, lat + latDelta],
+  ];
+}
 
 let currentSeason = "spring";
 let plantsData = null;
@@ -177,7 +187,8 @@ function fitToFeatures(map, zonesGeojson, plantsGeojson) {
 const map = new maplibregl.Map({
   container: "map",
   center: DEFAULT_CENTER,
-  zoom: DEFAULT_ZOOM,
+  bounds: getSpanBounds(DEFAULT_CENTER, DEFAULT_SPAN_MILES),
+  fitBoundsOptions: { padding: 0 },
   maxZoom: 22,
   style: {
     version: 8,
@@ -346,7 +357,6 @@ map.on("load", async () => {
       },
     });
 
-    fitToFeatures(map, zonesGeojson, plantsData);
     updatePlantCount();
 
     // Wire up interactive UI controls
