@@ -65,51 +65,17 @@
       </section>
 
       <section class="control-section add-mode-section">
-        <button type="button" id="toggle-add-mode" class="add-mode-btn" aria-pressed="false">
-          + Add Plants
+        <button type="button" id="toggle-gps-mode" class="add-mode-btn" aria-pressed="false">
+          Find GPS Coordinates
         </button>
 
-        <div id="add-plants-drawer" class="add-drawer" hidden>
-          <div class="add-drawer-header">
-            <span class="section-label">Unplaced Plants</span>
-            <span id="unplaced-count" class="badge">0 left</span>
-          </div>
-
-          <input
-            type="search"
-            id="unplaced-search"
-            class="add-input"
-            placeholder="Filter by name or location…"
-            aria-label="Filter unplaced plants"
-          />
-
-          <select id="unplaced-select" class="add-select" aria-label="Select plant to place"></select>
-
-          <p class="add-hint">Click the map to place this plant and copy its GPS coordinates.</p>
-
-          <div id="last-coords-box" class="coords-box" hidden>
-            <div class="coords-title" id="last-coords-label"></div>
+        <div id="find-gps-box" class="gps-drawer" hidden>
+          <p class="add-hint">Click anywhere on the map to get its GPS coordinates.</p>
+          <div id="gps-result" class="coords-box" hidden>
             <div class="coords-row">
-              <code id="last-coords-text"></code>
-              <button type="button" id="copy-coords-btn" class="mini-btn">Copy</button>
+              <code id="gps-coords-text"></code>
+              <button type="button" id="copy-gps-btn" class="mini-btn">Copy</button>
             </div>
-          </div>
-
-          <div class="staged-bar">
-            <span id="staged-count" class="staged-label">0 staged</span>
-            <div class="staged-actions">
-              <button type="button" id="undo-staged-btn" class="mini-btn" disabled>Undo</button>
-              <button type="button" id="clear-staged-btn" class="mini-btn" disabled>Clear</button>
-            </div>
-          </div>
-
-          <div class="export-actions">
-            <button type="button" id="copy-geojson-btn" class="export-btn" disabled>
-              Copy GeoJSON
-            </button>
-            <button type="button" id="download-geojson-btn" class="export-btn export-primary" disabled>
-              Download property_layers.geojson
-            </button>
           </div>
         </div>
       </section>
