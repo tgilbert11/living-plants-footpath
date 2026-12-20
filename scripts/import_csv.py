@@ -25,18 +25,15 @@ def resolve_csv_file(candidate: Path) -> Path:
 
 
 def find_newest_csv() -> Path | None:
-    """Find the most recently modified .csv in ~/Downloads or ~/Desktop."""
+    """Find the most recently modified .csv in ~/Downloads or ~/Desktop (including subfolders)."""
     search_dirs = [Path.home() / "Downloads", Path.home() / "Desktop"]
     candidates: list[Path] = []
     for folder in search_dirs:
         if not folder.exists():
             continue
-        for item in folder.iterdir():
-            if item.is_file() and item.suffix.lower() == ".csv":
+        for item in folder.rglob("*.csv"):
+            if item.is_file():
                 candidates.append(item)
-            elif item.is_dir():
-                for sub in item.glob("*.csv"):
-                    candidates.append(sub)
     if not candidates:
         return None
     return max(candidates, key=lambda p: p.stat().st_mtime)

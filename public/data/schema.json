@@ -1,57 +1,109 @@
 {
   "csv": {
     "id_column": "plant_id",
-    "species_column": "species_id",
+    "blank_first_header_as": "plant_id",
+    "species_column": "species",
     "status_column": "status",
+    "status_group_field": "status_group",
     "normalize_headers": true,
-    "column_map": {}
+    "column_map": {},
+    "status_groups": [
+      {
+        "group": "Living",
+        "match": [
+          "Living"
+        ]
+      },
+      {
+        "group": "Dormant",
+        "match": [
+          "Dormant"
+        ]
+      },
+      {
+        "group": "Dead",
+        "prefixes": [
+          "Dead",
+          "smashed"
+        ]
+      },
+      {
+        "group": "Unknown",
+        "default": true
+      }
+    ]
   },
   "statuses": [
     {
-      "value": "Alive",
-      "label": "Alive",
+      "value": "Living",
+      "label": "Living",
       "color": "#22c55e"
     },
     {
-      "value": "Planned/Seeded",
-      "label": "Planned / Seeded",
+      "value": "Dormant",
+      "label": "Dormant",
       "color": "#f59e0b"
     },
     {
       "value": "Dead",
       "label": "Dead",
       "color": "#ef4444"
+    },
+    {
+      "value": "Unknown",
+      "label": "Unknown",
+      "color": "#94a3b8"
     }
   ],
   "tooltip": {
-    "title_field": "common_name",
-    "subtitle_field": "scientific_name",
+    "title_field": "plant_id",
+    "subtitle_field": "species",
     "fields": [
-      {
-        "key": "plant_id",
-        "label": "ID"
-      },
-      {
-        "key": "zone",
-        "label": "Zone"
-      },
       {
         "key": "status",
         "label": "Status"
       },
       {
-        "key": "propagation_type",
-        "label": "Propagation"
+        "key": "location",
+        "label": "Location"
       },
       {
-        "key": "source",
-        "label": "Source"
+        "key": "sub_zone",
+        "label": "Sub-Zone"
       },
       {
-        "key": "planted_date",
+        "key": "origin",
+        "label": "Origin"
+      },
+      {
+        "key": "origin_format",
+        "label": "Format"
+      },
+      {
+        "key": "acq_date",
+        "label": "Acq. Date"
+      },
+      {
+        "key": "seed_batch_no",
+        "label": "Seed Batch"
+      },
+      {
+        "key": "planting_date",
         "label": "Planted"
+      },
+      {
+        "key": "age_d",
+        "label": "Age (d)"
+      },
+      {
+        "key": "current_size_dia_m",
+        "label": "Current Dia (m)"
+      },
+      {
+        "key": "full_size_dia_m",
+        "label": "Full Dia (m)"
       }
     ],
-    "notes_field": "notes"
+    "notes_field": ""
   }
 }

@@ -52,18 +52,24 @@ function getSelectedStatuses() {
   ).map((input) => input.value);
 }
 
+function getStatusField() {
+  return activeSchema?.csv?.status_group_field || "status";
+}
+
 function buildStatusFilter(statuses) {
+  const statusField = getStatusField();
   if (statuses.length === 0) {
-    return ["==", ["get", "status"], "__none__"];
+    return ["==", ["get", statusField], "__none__"];
   }
-  return ["in", ["get", "status"], ["literal", statuses]];
+  return ["in", ["get", statusField], ["literal", statuses]];
 }
 
 function buildStatusColorExpression(statuses) {
   if (!Array.isArray(statuses) || statuses.length === 0) {
     return "#94a3b8";
   }
-  const expr = ["match", ["get", "status"]];
+  const statusField = getStatusField();
+  const expr = ["match", ["coalesce", ["get", statusField], ["get", "status"], ""]];
   for (const item of statuses) {
     expr.push(item.value, item.color || "#94a3b8");
   }
@@ -98,10 +104,12 @@ function updatePlantCount() {
   const countEl = document.getElementById("plant-count");
   if (!plantsData || !countEl) return;
 
+  const statusField = getStatusField();
   const activeStatuses = new Set(getSelectedStatuses());
-  const visible = plantsData.features.filter((f) =>
-    activeStatuses.has(f.properties?.status)
-  ).length;
+  const visible = plantsData.features.filter((f) => {
+    const val = f.properties?.[statusField] ?? f.properties?.status;
+    return activeStatuses.has(val);
+  }).length;
   const total = plantsData.features.length;
   countEl.textContent = `${visible} of ${total} plants shown`;
 }

@@ -5,35 +5,33 @@
       "type": "Feature",
       "properties": {
         "zone_id": "Z01",
-        "name": "Upper Slope",
+        "name": "South Hillside",
         "zone_type": "planting_zone",
-        "color": "#d97706",
-        "exposure": "Full Sun",
-        "soil": "Well-drained sandy loam"
+        "color": "#d97706"
       },
       "geometry": {
         "type": "Polygon",
         "coordinates": [
           [
             [
-              -122.3054,
-              47.6552
+              -122.1255,
+              37.2504
             ],
             [
-              -122.30495,
-              47.6552
+              -122.1246,
+              37.2504
             ],
             [
-              -122.30495,
-              47.65498
+              -122.1246,
+              37.2498
             ],
             [
-              -122.3054,
-              47.65498
+              -122.1255,
+              37.2498
             ],
             [
-              -122.3054,
-              47.6552
+              -122.1255,
+              37.2504
             ]
           ]
         ]
@@ -43,104 +41,34 @@
       "type": "Feature",
       "properties": {
         "zone_id": "Z02",
-        "name": "Footpath Border",
+        "name": "Meadow",
         "zone_type": "planting_zone",
-        "color": "#16a34a",
-        "exposure": "Part Sun",
-        "soil": "Amended loam"
+        "color": "#16a34a"
       },
       "geometry": {
         "type": "Polygon",
         "coordinates": [
           [
             [
-              -122.3054,
-              47.65498
+              -122.1255,
+              37.2498
             ],
             [
-              -122.30495,
-              47.65498
+              -122.1246,
+              37.2498
             ],
             [
-              -122.30495,
-              47.6548
+              -122.1246,
+              37.2493
             ],
             [
-              -122.3054,
-              47.6548
+              -122.1255,
+              37.2493
             ],
             [
-              -122.3054,
-              47.65498
+              -122.1255,
+              37.2498
             ]
-          ]
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "properties": {
-        "zone_id": "Z03",
-        "name": "Shaded Swale",
-        "zone_type": "planting_zone",
-        "color": "#0284c7",
-        "exposure": "Shade",
-        "soil": "Moist clay-loam"
-      },
-      "geometry": {
-        "type": "Polygon",
-        "coordinates": [
-          [
-            [
-              -122.3054,
-              47.6548
-            ],
-            [
-              -122.30495,
-              47.6548
-            ],
-            [
-              -122.30495,
-              47.65464
-            ],
-            [
-              -122.3054,
-              47.65464
-            ],
-            [
-              -122.3054,
-              47.6548
-            ]
-          ]
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "properties": {
-        "zone_id": "PATH01",
-        "name": "Main Footpath",
-        "zone_type": "footpath",
-        "surface": "Crushed gravel"
-      },
-      "geometry": {
-        "type": "LineString",
-        "coordinates": [
-          [
-            -122.30542,
-            47.6549
-          ],
-          [
-            -122.30525,
-            47.65491
-          ],
-          [
-            -122.3051,
-            47.65488
-          ],
-          [
-            -122.30493,
-            47.65489
           ]
         ]
       }

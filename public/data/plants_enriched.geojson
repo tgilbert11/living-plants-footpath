@@ -4,138 +4,87 @@
     {
       "type": "Feature",
       "properties": {
-        "plant_id": "P001",
-        "species_id": "ceanothus_thyrsiflorus",
-        "common_name": "Blueblossom Ceanothus",
-        "scientific_name": "Ceanothus thyrsiflorus",
-        "status": "Alive",
-        "zone": "Upper Slope",
-        "propagation_type": "Container (1 gal)",
-        "source": "Local Native Nursery",
-        "planted_date": "2024-10-15",
-        "notes": "Thriving in full sun along north footpath",
-        "has_custom_icon": true
-      },
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -122.30531,
-          47.65511
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "properties": {
-        "plant_id": "P002",
-        "species_id": "ceanothus_thyrsiflorus",
-        "common_name": "Blueblossom Ceanothus",
-        "scientific_name": "Ceanothus thyrsiflorus",
-        "status": "Alive",
-        "zone": "Upper Slope",
-        "propagation_type": "Container (1 gal)",
-        "source": "Local Native Nursery",
-        "planted_date": "2024-10-15",
-        "notes": "Slightly shaded by cedar fence",
-        "has_custom_icon": true
-      },
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -122.30508,
-          47.65508
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "properties": {
-        "plant_id": "P003",
-        "species_id": "polystichum_munitum",
-        "common_name": "Western Sword Fern",
-        "scientific_name": "Polystichum munitum",
-        "status": "Alive",
-        "zone": "Shaded Swale",
-        "propagation_type": "Division",
-        "source": "On-site transplant",
-        "planted_date": "2024-11-02",
-        "notes": "Mulched with deciduous leaf litter",
+        "plant_id": "Bigflower Agoseris - 1",
+        "species": "Bigflower Agoseris",
+        "seq_no": "1",
+        "status": "Living",
+        "origin": "Indian Trail Road",
+        "origin_format": "Wild Seed",
+        "acq_date": "7/6/26",
+        "seed_batch_no": "0",
+        "planting_date": "11/23/26",
+        "age_d": "38",
+        "location": "South Hillside",
+        "sub_zone": "B2",
+        "current_size_dia_m": "0.1",
+        "full_size_dia_m": "0.2",
+        "status_group": "Living",
+        "species_id": "bigflower_agoseris",
         "has_custom_icon": false
       },
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -122.30522,
-          47.65472
+          -122.1252,
+          37.2501
         ]
       }
     },
     {
       "type": "Feature",
       "properties": {
-        "plant_id": "P004",
-        "species_id": "ribes_sanguineum",
-        "common_name": "Red-flowering Currant",
-        "scientific_name": "Ribes sanguineum",
-        "status": "Planned/Seeded",
-        "zone": "Footpath Border",
-        "propagation_type": "Bare root",
-        "source": "Conservation District Sale",
-        "planted_date": "2025-02-10",
-        "notes": "Staked for early spring planting",
+        "plant_id": "Bush Poppy - 2",
+        "species": "Bush Poppy",
+        "seq_no": "2",
+        "status": "Dead: gopher",
+        "origin": "Linda Vista Native Plants, Saratoga",
+        "origin_format": "1 Gallon Pot",
+        "acq_date": "6/13/25",
+        "seed_batch_no": "",
+        "planting_date": "6/13/25",
+        "age_d": "365",
+        "location": "Eastern South Hillside",
+        "sub_zone": "",
+        "current_size_dia_m": "",
+        "full_size_dia_m": "2",
+        "status_group": "Dead",
+        "species_id": "bush_poppy",
         "has_custom_icon": false
       },
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -122.30516,
-          47.65493
+          -122.1249,
+          37.2502
         ]
       }
     },
     {
       "type": "Feature",
       "properties": {
-        "plant_id": "P005",
-        "species_id": "lupinus_bicolor",
-        "common_name": "Miniature Lupine",
-        "scientific_name": "Lupinus bicolor",
-        "status": "Dead",
-        "zone": "Upper Slope",
-        "propagation_type": "Direct seed",
-        "source": "Native Seed Co",
-        "planted_date": "2024-03-20",
-        "notes": "Germinated well; died back after dry summer",
+        "plant_id": "California Flannelbush - 1",
+        "species": "California Flannelbush",
+        "seq_no": "1",
+        "status": "Living",
+        "origin": "Heron’s Head Nursery, San Francisco",
+        "origin_format": "1 Gallon Pot",
+        "acq_date": "4/20/25",
+        "seed_batch_no": "",
+        "planting_date": "10/19/25",
+        "age_d": "45",
+        "location": "Cactus Garden",
+        "sub_zone": "",
+        "current_size_dia_m": "",
+        "full_size_dia_m": "4",
+        "status_group": "Living",
+        "species_id": "california_flannelbush",
         "has_custom_icon": false
       },
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -122.30519,
-          47.65513
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "properties": {
-        "plant_id": "P006",
-        "species_id": "arctostaphylos_uva_ursi",
-        "common_name": "Kinnikinnick",
-        "scientific_name": "Arctostaphylos uva-ursi",
-        "status": "Alive",
-        "zone": "Footpath Border",
-        "propagation_type": "Cutting",
-        "source": "Backyard propagation",
-        "planted_date": "2024-09-28",
-        "notes": "Spreading nicely along stone edging",
-        "has_custom_icon": false
-      },
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -122.3053,
-          47.65485
+          -122.125,
+          37.2496
         ]
       }
     }

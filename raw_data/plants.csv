@@ -1,7 +1,153 @@
-plant_id,species_id,common_name,scientific_name,status,zone,propagation_type,source,planted_date,notes
-P001,ceanothus_thyrsiflorus,Blueblossom Ceanothus,Ceanothus thyrsiflorus,Alive,Upper Slope,Container (1 gal),Local Native Nursery,2024-10-15,Thriving in full sun along north footpath
-P002,ceanothus_thyrsiflorus,Blueblossom Ceanothus,Ceanothus thyrsiflorus,Alive,Upper Slope,Container (1 gal),Local Native Nursery,2024-10-15,Slightly shaded by cedar fence
-P003,polystichum_munitum,Western Sword Fern,Polystichum munitum,Alive,Shaded Swale,Division,On-site transplant,2024-11-02,Mulched with deciduous leaf litter
-P004,ribes_sanguineum,Red-flowering Currant,Ribes sanguineum,Planned/Seeded,Footpath Border,Bare root,Conservation District Sale,2025-02-10,Staked for early spring planting
-P005,lupinus_bicolor,Miniature Lupine,Lupinus bicolor,Dead,Upper Slope,Direct seed,Native Seed Co,2024-03-20,Germinated well; died back after dry summer
-P006,arctostaphylos_uva_ursi,Kinnikinnick,Arctostaphylos uva-ursi,Alive,Footpath Border,Cutting,Backyard propagation,2024-09-28,Spreading nicely along stone edging
+,Species,Seq No,Status,Origin,Origin Format,Acq. Date,Seed Batch No.,Planting Date,Age (d),Location,Sub-Zone,"Current Size (dia, m)","Full Size (dia, m)"
+Bigflower Agoseris - 1,Bigflower Agoseris,1,Living,Indian Trail Road,Wild Seed,7/6/26,0,11/23/26,38,South Hillside,B2,0.1,0.2
+Bigflower Agoseris - 2,Bigflower Agoseris,2,Living,Indian Trail Road,Wild Seed,7/6/26,0,11/23/26,38,South Hillside,B2,0.1,0.2
+Bigflower Agoseris - 3,Bigflower Agoseris,3,Living,Indian Trail Road,Wild Seed,7/6/26,0,11/23/26,38,South Hillside,B2,,0.2
+Bigflower Agoseris - 4,Bigflower Agoseris,4,Living,Indian Trail Road,Wild Seed,7/6/26,0,11/23/26,38,South Hillside,B2,,0.2
+Bigflower Agoseris - 5,Bigflower Agoseris,5,Living,Indian Trail Road,Wild Seed,7/6/26,0,12/19/26,64,South Hillside,B1,,0.2
+Bigflower Agoseris - 6,Bigflower Agoseris,6,Living,Indian Trail Road,Wild Seed,7/6/26,0,12/19/26,64,South Hillside,B1,,0.2
+Bigflower Agoseris - 7,Bigflower Agoseris,7,Living,Indian Trail Road,Wild Seed,7/6/26,0,12/19/26,64,South Hillside,B1,,0.2
+Bigflower Agoseris - 8,Bigflower Agoseris,8,Living,Indian Trail Road,Wild Seed,7/6/26,0,12/19/26,64,South Hillside,B1,,0.2
+Bigflower Agoseris - 9,Bigflower Agoseris,9,Living,Indian Trail Road,Wild Seed,7/6/26,0,12/19/26,64,South Hillside,B1,,0.2
+Bigflower Agoseris - 10,Bigflower Agoseris,10,Living,Indian Trail Road,Wild Seed,7/6/26,0,12/19/26,64,South Hillside,B1,,0.2
+Black Sage - 1,Black Sage,1,Living,Home Depot,1 Gallon Pot,2/5/22,,2/6/22,365,Eastern South Hillside,,,2
+Black Sage - 2,Black Sage,2,Living,Home Depot,1 Gallon Pot,2/5/22,,2/6/22,365,Eastern South Hillside,,,2
+Black Sage - 3,Black Sage,3,Living,"Linda Vista Native Plants, Saratoga",1 Gallon Pot,9/21/24,,3/22/25,365,South Hillside,,,2
+Blue Wildrye - 1,Blue Wildrye,1,Living,Saratoga Gap Trail,Wild Seed,7/6/26,0,11/23/26,78,South Hillside,,,0.35
+Blue Wildrye - 2,Blue Wildrye,2,Living,Saratoga Gap Trail,Wild Seed,7/6/26,0,11/23/26,78,South Hillside,,,0.35
+Blue Wildrye - 3,Blue Wildrye,3,Living,Saratoga Gap Trail,Wild Seed,7/6/26,0,11/23/26,78,South Hillside,,,0.35
+Blue-eyed Grass - 1,Blue-eyed Grass,1,Living,"Heron’s Head Nursery, San Francisco",4” Pot,4/20/25,,4/26/25,180,Meadow,,,0.2
+Broadleaf Lupine - 1,Broadleaf Lupine,1,Living,Indian Trail Road,Wild Seed,7/7/26,||,11/24/26,42,Meadow,,,0.5
+Bush Monkeyflower - 1,Bush Monkeyflower,1,Living,Power Line Hillside,Wild Transplant,6/19/24,,3/22/25,75,South Hillside,,,1.5
+Bush Monkeyflower - 2,Bush Monkeyflower,2,Living,Madrone Place,Wild Seed,9/26/26,0,11/23/26,50,South Hillside,,,1.5
+Bush Monkeyflower - 3,Bush Monkeyflower,3,Living,Madrone Place,Wild Seed,9/26/26,0,12/18/26,76,Driveway,,,1.5
+Bush Monkeyflower - 4,Bush Monkeyflower,4,Living,Madrone Place,Wild Seed,9/26/26,0,12/18/26,76,Driveway,,,1.5
+Bush Monkeyflower - 5,Bush Monkeyflower,5,Living,Madrone Place,Wild Seed,9/26/26,0,12/18/26,76,Meadow,,,1.5
+Bush Monkeyflower - 6,Bush Monkeyflower,6,Living,Madrone Place,Wild Seed,9/26/26,0,12/18/26,76,Meadow,,,1.5
+Bush Monkeyflower - 7,Bush Monkeyflower,7,Living,Madrone Place,Wild Seed,9/26/26,0,12/18/26,76,Meadow,,,1.5
+Bush Monkeyflower - 8,Bush Monkeyflower,8,Living,Madrone Place,Wild Seed,9/26/26,0,12/18/26,76,Meadow,,,1.5
+Bush Monkeyflower - 9,Bush Monkeyflower,9,Living,Madrone Place,Wild Seed,9/26/26,0,12/18/26,76,Meadow,,,1.5
+Bush Poppy - 2,Bush Poppy,2,Dead: gopher,"Linda Vista Native Plants, Saratoga",1 Gallon Pot,6/13/25,,6/13/25,365,Eastern South Hillside,,,2
+Bush Poppy - 1,Bush Poppy,1,Living,"Linda Vista Native Plants, Saratoga",1 Gallon Pot,6/13/25,,6/13/25,365,South Hillside,,,2
+Bush Poppy - 4,Bush Poppy,4,Dead: gopher,"Linda Vista Native Plants, Saratoga",1 Gallon Pot,6/13/25,,10/19/25,365,Meadow,,,2
+Bush Poppy - 3,Bush Poppy,3,Living,"Rana Nursery, Carmel Valley",1 Gallon Pot,11/28/26,,12/12/26,365,Eastern South Hillside,,,2
+California Beeplant - 2,California Beeplant,2,Living,"Linda Vista Native Plants, Saratoga",4” Pot,9/21/24,,4/26/25,365,North Deck,,,0.6
+California Beeplant - 1,California Beeplant,1,Living,Driveway,Wild Transplant,9/1/24,,10/19/25,365,Meadow,,,0.6
+California Buttercup - 1,California Buttercup,1,Living,"Linda Vista Native Plants, Saratoga",1 Gallon Pot,5/27/24,,5/27/24,365,Driveway,,,1.5
+California Flannelbush - 1,California Flannelbush,1,Living,"Heron’s Head Nursery, San Francisco",1 Gallon Pot,4/20/25,,10/19/25,45,Cactus Garden,,,4
+California Flannelbush “San Gabriel” - 1,California Flannelbush “San Gabriel”,1,Living,"Rana Nursery, Carmel Valley",5 Gallon Pot,11/28/26,,12/18/26,730,Eastern South Hillside,,,4
+California Fuchsia - 1,California Fuchsia,1,Living,Mountain Feed and Farm Supply - Ben Lomond,1 Gallon Pot,11/29/26,,12/12/26,365,Meadow,,,1
+California Fuchsia - 2,California Fuchsia,2,smashed,Mountain Feed and Farm Supply - Ben Lomond,1 Gallon Pot,11/29/26,,12/12/26,365,South Hillside,,,1
+California Goldenrod - 1,California Goldenrod,1,Living,"Linda Vista Native Plants, Saratoga",4” Pot,9/21/24,,3/22/25,365,South Hillside,,,0.5
+California Goldenrod - 2,California Goldenrod,2,Living,Mountain Feed and Farm Supply - Ben Lomond,4” Pot,11/29/26,,12/12/26,365,Driveway,,,0.5
+California Hedge Nettle - 1,California Hedge Nettle,1,Living,"Linda Vista Native Plants, Saratoga",4” Pot,9/21/24,,5/17/25,180,North Deck,,,0.4
+California Sun Rose - 1,California Sun Rose,1,Dead: gopher,"Linda Vista Native Plants, Saratoga",4” Pot,9/21/24,,3/22/25,365,South Hillside,,,0.3
+California Sun Rose - 2,California Sun Rose,2,Dead: overheat,"Linda Vista Native Plants, Saratoga",4” Pot,9/21/24,,3/22/25,365,South Hillside,,,0.3
+Cascade Goldenrod - 1,Cascade Goldenrod,1,Living,"Linda Vista Native Plants, Saratoga",4” Pot,9/21/24,,3/22/25,365,South Hillside,,,0.5
+Chaparral Currant - 1,Chaparral Currant,1,Living,"Linda Vista Native Plants, Saratoga",4” Pot,7/12/24,,3/22/25,365,South Hillside,,,1
+Checker Bloom - 1,Checker Bloom,1,Living,"Linda Vista Native Plants, Saratoga",4” Pot,9/21/24,,4/26/25,365,Meadow,,,0.3
+Coffeeberry - 1,Coffeeberry,1,Living,"Rana Nursery, Carmel Valley",5 Gallon Pot,11/28/26,,12/5/26,365,North of House,,,2
+Coffeeberry - 2,Coffeeberry,2,Living,"Rana Nursery, Carmel Valley",5 Gallon Pot,11/28/26,,12/5/26,365,North of House,,,2
+Common Yarrow - 1,Common Yarrow,1,Dead: gopher,"Linda Vista Native Plants, Saratoga",4” Pot,9/21/24,,3/22/25,365,South Hillside,,,0.3
+Coyote Mint - 1,Coyote Mint,1,Living,"Linda Vista Native Plants, Saratoga",1 Gallon Pot,9/21/24,,3/22/25,365,South Hillside,,,1
+Deer Brush - 1,Deer Brush,1,Dead: deer,"Linda Vista Native Plants, Saratoga",4” Pot,7/12/24,,3/22/25,365,South Hillside,,,2
+Deerweed - 1,Deerweed,1,Living,Saratoga Gap Trail,Wild Seed,9/7/26,0,11/23/26,76,South Hillside,B2,,1
+Deerweed - 2,Deerweed,2,Living,Saratoga Gap Trail,Wild Seed,9/7/26,0,11/23/26,76,South Hillside,B2,,1
+Deerweed - 3,Deerweed,3,Living,Saratoga Gap Trail,Wild Seed,9/7/26,0,11/23/26,76,South Hillside,B2,,1
+Deerweed - 4,Deerweed,4,Living,Saratoga Gap Trail,Wild Seed,9/7/26,0,11/23/26,76,South Hillside,B2,,1
+Deerweed - 5,Deerweed,5,Living,Saratoga Gap Trail,Wild Seed,9/7/26,0,11/23/26,76,South Hillside,B2,,1
+Deerweed - 10,Deerweed,10,Living,Saratoga Gap Trail,Wild Seed,9/7/26,||,12/12/26,68,South Hillside,B1,,1
+Deerweed - 11,Deerweed,11,Living,Saratoga Gap Trail,Wild Seed,9/7/26,||,12/12/26,68,South Hillside,B1,,1
+Deerweed - 12,Deerweed,12,Living,Saratoga Gap Trail,Wild Seed,9/7/26,||,12/12/26,68,South Hillside,B1,,1
+Deerweed - 6,Deerweed,6,Living,Saratoga Gap Trail,Wild Seed,9/7/26,||,12/12/26,68,South Hillside,C1,,1
+Deerweed - 13,Deerweed,13,Living,Saratoga Gap Trail,Wild Seed,9/7/26,||,12/18/26,75,Meadow,,,1
+Deerweed - 14,Deerweed,14,Living,Saratoga Gap Trail,Wild Seed,9/7/26,||,12/18/26,75,Meadow,,,1
+Deerweed - 15,Deerweed,15,Living,Saratoga Gap Trail,Wild Seed,9/7/26,||,12/18/26,75,Meadow,,,1
+Foothill Needle Grass - 1,Foothill Needle Grass,1,Dead: gopher,Indian Trail Road,Wild Transplant,6/8/25,,10/19/25,365,Meadow,,,
+Foothill Needle Grass - 2,Foothill Needle Grass,2,Dead: gopher,Indian Trail Road,Wild Transplant,6/8/25,,10/19/25,365,Meadow,,,
+Foothill Needle Grass - 3,Foothill Needle Grass,3,Living,Indian Trail Road,Wild Transplant,6/8/25,,10/19/25,365,Meadow,,,
+Foothill Needle Grass - 4,Foothill Needle Grass,4,Living,Indian Trail Road,Wild Transplant,6/8/25,,10/19/25,365,Meadow,,,
+Foothill Needle Grass - 5,Foothill Needle Grass,5,Living,Indian Trail Road,Wild Transplant,6/8/25,,10/19/25,365,Meadow,,,
+Foothill Needle Grass - 4,Foothill Needle Grass,4,Living,Indian Trail Road,Wild Seed,7/6/26,0,11/23/26,66,South Hillside,B2,,
+Foothill Needle Grass - 5,Foothill Needle Grass,5,Living,Indian Trail Road,Wild Seed,7/6/26,0,11/23/26,66,South Hillside,B2,,
+Foothill Needle Grass - 6,Foothill Needle Grass,6,Living,Indian Trail Road,Wild Seed,7/6/26,0,11/23/26,66,South Hillside,B2,,
+Foothill Needle Grass - 7,Foothill Needle Grass,7,Living,Indian Trail Road,Wild Seed,7/6/26,0,11/23/26,66,South Hillside,B2,,
+Foothill Needle Grass - 8,Foothill Needle Grass,8,Living,Indian Trail Road,Wild Seed,7/6/26,|,12/12/26,66,South Hillside,B1,,
+Foothill Needle Grass - 10,Foothill Needle Grass,10,Living,Indian Trail Road,Wild Seed,7/6/26,|,12/19/26,,,A,,
+Foothill Needle Grass - 11,Foothill Needle Grass,11,Living,Indian Trail Road,Wild Seed,7/6/26,|,12/19/26,,,B2,,
+Foothill Needle Grass - 12,Foothill Needle Grass,12,Living,Indian Trail Road,Wild Seed,7/6/26,|,12/19/26,,,B2,,
+Foothill Needle Grass - 13,Foothill Needle Grass,13,Living,Indian Trail Road,Wild Seed,7/6/26,|,12/19/26,,,B2,,
+Foothill Needle Grass - 14,Foothill Needle Grass,14,Living,Indian Trail Road,Wild Seed,7/6/26,|,12/19/26,,,B2,,
+Foothill Needle Grass - 15,Foothill Needle Grass,15,Living,Indian Trail Road,Wild Seed,7/6/26,|,12/19/26,,,B2,,
+Foothill Needle Grass - 16,Foothill Needle Grass,16,Living,Indian Trail Road,Wild Seed,7/6/26,|,12/19/26,,,B2,,
+Foothill Needle Grass - 17,Foothill Needle Grass,17,Living,Indian Trail Road,Wild Seed,7/6/26,|,12/19/26,,,B1,,
+Foothill Needle Grass - 9,Foothill Needle Grass,9,Living,Indian Trail Road,Wild Seed,7/6/26,|,12/19/26,,,B1,,
+Foothill Penstemon - 1,Foothill Penstemon,1,Dead: gopher,"Linda Vista Native Plants, Saratoga",4” Pot,9/21/24,,3/22/25,365,South Hillside,,,
+Foothill Penstemon “Margarita BOP” - 1,Foothill Penstemon “Margarita BOP”,1,Living,"Linda Vista Native Plants, Saratoga",4” Pot,9/21/24,,3/22/25,365,South Hillside,,,
+Foothill Penstemon “Margarita BOP” - 2,Foothill Penstemon “Margarita BOP”,2,Living,Mountain Feed and Farm Supply - Ben Lomond,4” Pot,11/29/26,,12/5/26,365,Meadow,,,
+Golden Currant - 1,Golden Currant,1,Living,"Linda Vista Native Plants, Saratoga",4” Pot,9/21/24,,3/22/25,365,South Hillside,,,
+Golden Yarrow - 2,Golden Yarrow,2,Dead: gopher,Power Line Hillside,Wild Transplant,6/19/24,,6/19/24,80,Meadow,,,
+Golden Yarrow - 3,Golden Yarrow,3,Dead: gopher,Power Line Hillside,Wild Transplant,6/19/24,,6/19/24,80,Meadow,,,
+Golden Yarrow - 1,Golden Yarrow,1,Dead: gopher,Power Line Hillside,Wild Transplant,6/19/24,,3/22/25,80,South Hillside,,,
+Golden Yarrow - 4,Golden Yarrow,4,Dead: gopher,Power Line Hillside,Wild Transplant,6/8/25,,10/19/25,80,Meadow,,,
+Golden Yarrow - 5,Golden Yarrow,5,Living,Power Line Hillside,Wild Transplant,6/8/25,,10/19/25,80,Meadow,,,
+Golden Yarrow - 6,Golden Yarrow,6,Living,Power Line Hillside,Wild Transplant,6/8/25,,10/19/25,80,Meadow,,,
+Golden Yarrow - 10,Golden Yarrow,10,Living,Power Line Hillside,Wild Transplant,3/2/26,,3/2/26,60,Meadow,,,
+Golden Yarrow - 11,Golden Yarrow,11,Living,Power Line Hillside,Wild Transplant,3/2/26,,3/2/26,60,Meadow,,,
+Golden Yarrow - 12,Golden Yarrow,12,Living,Power Line Hillside,Wild Transplant,3/2/26,,3/2/26,60,Meadow,,,
+Golden Yarrow - 13,Golden Yarrow,13,Living,Power Line Hillside,Wild Transplant,3/2/26,,3/2/26,60,Meadow,,,
+Golden Yarrow - 14,Golden Yarrow,14,Living,Power Line Hillside,Wild Transplant,3/2/26,,3/2/26,60,Meadow,,,
+Golden Yarrow - 15,Golden Yarrow,15,Living,Power Line Hillside,Wild Transplant,3/2/26,,3/2/26,60,Meadow,,,
+Golden Yarrow - 16,Golden Yarrow,16,Living,Power Line Hillside,Wild Transplant,3/2/26,,3/2/26,60,Meadow,,,
+Golden Yarrow - 17,Golden Yarrow,17,Living,Power Line Hillside,Wild Transplant,3/2/26,,3/2/26,60,Meadow,,,
+Golden Yarrow - 18,Golden Yarrow,18,Living,Power Line Hillside,Wild Transplant,3/2/26,,3/2/26,60,Meadow,,,
+Golden Yarrow - 19,Golden Yarrow,19,Living,Power Line Hillside,Wild Transplant,3/2/26,,3/2/26,60,Meadow,,,
+Golden Yarrow - 7,Golden Yarrow,7,Living,Power Line Hillside,Wild Transplant,3/2/26,,3/2/26,60,Meadow,,,
+Golden Yarrow - 8,Golden Yarrow,8,Living,Power Line Hillside,Wild Transplant,3/2/26,,3/2/26,60,Meadow,,,
+Golden Yarrow - 9,Golden Yarrow,9,Living,Power Line Hillside,Wild Transplant,3/2/26,,3/2/26,60,Meadow,,,
+Hillside Gooseberry - 1,Hillside Gooseberry,1,Living,"Linda Vista Native Plants, Saratoga",4” Pot,9/21/24,,3/22/25,365,South Hillside,,,
+Iris sp. - 1,Iris sp.,1,Dead: gopher,"Linda Vista Native Plants, Saratoga",4” Pot,6/13/25,,10/19/25,365,Meadow,,,
+Iris sp. - 2,Iris sp.,2,Living,"Linda Vista Native Plants, Saratoga",4” Pot,6/13/25,,10/19/25,365,Meadow,,,
+Matilija Poppy - 1,Matilija Poppy,1,Living,"Linda Vista Native Plants, Saratoga",1 Gallon Pot,9/21/24,,3/26/25,365,South Hillside,,,
+Menzies’ Goldenbush - 1,Menzies’ Goldenbush,1,Living,"Linda Vista Native Plants, Saratoga",4” Pot,9/21/24,,3/22/25,365,South Hillside,,,
+Naked Buckwheat - 1,Naked Buckwheat,1,Dead: gopher,"Linda Vista Native Plants, Saratoga",4” Pot,9/21/24,,3/22/25,365,South Hillside,,,
+Naked Buckwheat - 10,Naked Buckwheat,10,Living,Saratoga Gap Trail,Wild Seed,9/7/26,0,11/23/26,42,South Hillside,B2,,
+Naked Buckwheat - 2,Naked Buckwheat,2,Living,Saratoga Gap Trail,Wild Seed,9/7/26,0,11/23/26,42,South Hillside,B2,,
+Naked Buckwheat - 3,Naked Buckwheat,3,Living,Saratoga Gap Trail,Wild Seed,9/7/26,0,11/23/26,42,South Hillside,B2,,
+Naked Buckwheat - 4,Naked Buckwheat,4,Living,Saratoga Gap Trail,Wild Seed,9/7/26,0,11/23/26,42,South Hillside,B2,,
+Naked Buckwheat - 5,Naked Buckwheat,5,Living,Saratoga Gap Trail,Wild Seed,9/7/26,0,11/23/26,42,South Hillside,B2,,
+Naked Buckwheat - 6,Naked Buckwheat,6,Living,Saratoga Gap Trail,Wild Seed,9/7/26,0,11/23/26,42,South Hillside,B2,,
+Naked Buckwheat - 7,Naked Buckwheat,7,Living,Saratoga Gap Trail,Wild Seed,9/7/26,0,11/23/26,42,South Hillside,B1,,
+Naked Buckwheat - 8,Naked Buckwheat,8,Living,Saratoga Gap Trail,Wild Seed,9/7/26,0,11/23/26,42,South Hillside,B1,,
+Naked Buckwheat - 9,Naked Buckwheat,9,Living,Saratoga Gap Trail,Wild Seed,9/7/26,0,11/23/26,42,South Hillside,B1,,
+Naked Buckwheat - 11,Naked Buckwheat,11,Living,Saratoga Gap Trail,Wild Seed,9/7/26,0,12/12/26,60,South Hillside,B1,,
+Naked Buckwheat - 12,Naked Buckwheat,12,Living,Saratoga Gap Trail,Wild Seed,9/7/26,0,12/12/26,60,South Hillside,B1,,
+Naked Buckwheat - 13,Naked Buckwheat,13,Living,Saratoga Gap Trail,Wild Seed,9/7/26,0,12/12/26,60,South Hillside,B1,,
+Naked Buckwheat - 17,Naked Buckwheat,17,Living,Saratoga Gap Trail,Wild Seed,9/7/26,0,12/18/26,67,Meadow,,,
+Naked Buckwheat - 18,Naked Buckwheat,18,Living,Saratoga Gap Trail,Wild Seed,9/7/26,0,12/18/26,67,Meadow,,,
+Narrowleaf Milkweed - 2,Narrowleaf Milkweed,2,Dormant,"Linda Vista Native Plants, Saratoga",4” Pot,7/12/24,,6/9/25,365,Meadow,,,
+Narrowleaf Milkweed - 2,Narrowleaf Milkweed,2,Living,Mountain Feed and Farm Supply - Ben Lomond,4” Pot,11/28/26,,12/18/26,365,Meadow,,,
+Narrowleaf Milkweed - 3,Narrowleaf Milkweed,3,Living,Mountain Feed and Farm Supply - Ben Lomond,4” Pot,11/28/26,,12/18/26,365,Meadow,,,
+Narrowleaf Milkweed - 1,Narrowleaf Milkweed,1,Dead: transplant,"Linda Vista Native Plants, Saratoga",4” Pot,7/12/24,,n/a,365,Meadow,,,
+Ocean Spray - 1,Ocean Spray,1,Living,North of House,Wild Transplant,6/8/25,,10/19/25,365,Meadow,,,
+Oregon Grape - 1,Oregon Grape,1,unknown,"Linda Vista Native Plants, Saratoga",4” Pot,9/21/24,,4/26/25,365,North of House,,,
+Pride of Madeira - 1,Pride of Madeira,1,Living,Old Summit Road,Cutting,10/10/21,,5/17/25,730,North Deck,,,
+Purple Pagodas - 1,Purple Pagodas,1,Living,Highway 9 Hairpin,Wild Seed,6/16/26,0,12/18/26,87,Meadow,,,
+Purple Pagodas - 2,Purple Pagodas,2,Living,Highway 9 Hairpin,Wild Seed,6/16/26,0,12/18/26,87,Meadow,,,
+Purple Pagodas - 3,Purple Pagodas,3,Living,Highway 9 Hairpin,Wild Seed,6/16/26,0,12/18/26,87,Meadow,,,
+Purple Pagodas - 4,Purple Pagodas,4,Living,Highway 9 Hairpin,Wild Seed,6/16/26,0,12/18/26,87,Meadow,,,
+Purple Pagodas - 5,Purple Pagodas,5,Living,Highway 9 Hairpin,Wild Seed,6/16/26,||,12/18/26,61,Meadow,,,
+Red Flowering Currant - 1,Red Flowering Currant,1,Living,Saratoga Gap Trail,Wild Cutting,11/8/25,,12/5/26,365,Meadow,,,
+Redwood Keckiella - 1,Redwood Keckiella,1,Living,"Linda Vista Native Plants, Saratoga",1 Gallon Pot,9/21/24,,3/22/25,365,South Hillside,,,
+Ruby Chalice Clarkia - 1,Ruby Chalice Clarkia,1,unknown,Saratoga Gap Trail,Wild Seed,8/1/24,direct sewn,12/15/24,0,Meadow,,,
+Ruby Chalice Clarkia - 2,Ruby Chalice Clarkia,2,unknown,Saratoga Gap Trail,Wild Seed,8/1/24,direct sewn,12/15/24,0,Meadow,,,
+Serpentine Columbine - 1,Serpentine Columbine,1,Living,"Linda Vista Native Plants, Saratoga",4” Pot,7/12/24,,,365,North Deck,,,
+Torrey’s Melicgrass - 1,Torrey’s Melicgrass,1,Living,North of House,Wild Transplant,6/8/25,,10/19/25,730,Meadow,,,
+Torrey’s Melicgrass - 2,Torrey’s Melicgrass,2,Dead: gopher,North of House,Wild Transplant,6/8/25,,10/19/25,730,Meadow,,,
+Torrey’s Melicgrass - 3,Torrey’s Melicgrass,3,Dead: gopher,North of House,Wild Transplant,6/8/25,,10/19/25,730,Meadow,,,
+Unfurled Bush Mallow - 1,Unfurled Bush Mallow,1,Living,"Linda Vista Native Plants, Saratoga",1 Gallon Pot,9/21/24,,3/22/25,365,South Hillside,,,
+Western Columbine - 1,Western Columbine,1,Living,Mountain Feed and Farm Supply - Ben Lomond,1 Gallon Pot,11/28/26,,12/5/26,365,Meadow,,,
+Western Columbine - 2,Western Columbine,2,Living,Mountain Feed and Farm Supply - Ben Lomond,1 Gallon Pot,11/28/26,,12/5/26,365,Meadow,,,
+White Pitcher Sage - 1,White Pitcher Sage,1,Living,Power Line Hillside,Wild Transplant,6/19/24,,6/9/25,365,Meadow,,,
+Wood Rose - 1,Wood Rose,1,Living,Driveway,Wild Transplant,6/8/25,,10/19/25,365,Meadow,,,
+Wood Rose - 2,Wood Rose,2,Living,Driveway,Wild Transplant,6/8/25,,10/19/25,365,Meadow,,,
+Yerba Buena - 1,Yerba Buena,1,Living,Driveway,Wild Transplant,7/2/24,,,365,North Deck,,,

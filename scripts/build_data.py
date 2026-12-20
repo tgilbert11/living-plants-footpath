@@ -17,28 +17,25 @@ POINT_GEOMETRY_TYPES = {"Point", "MultiPoint"}
 DEFAULT_SCHEMA: dict[str, Any] = {
     "csv": {
         "id_column": "plant_id",
-        "species_column": "species_id",
+        "blank_first_header_as": "plant_id",
+        "species_column": "species",
         "status_column": "status",
+        "status_group_field": "status_group",
         "normalize_headers": True,
         "column_map": {},
+        "status_groups": [],
     },
     "statuses": [
-        {"value": "Alive", "label": "Alive", "color": "#22c55e"},
-        {"value": "Planned/Seeded", "label": "Planned / Seeded", "color": "#f59e0b"},
+        {"value": "Living", "label": "Living", "color": "#22c55e"},
+        {"value": "Dormant", "label": "Dormant", "color": "#f59e0b"},
         {"value": "Dead", "label": "Dead", "color": "#ef4444"},
+        {"value": "Unknown", "label": "Unknown", "color": "#94a3b8"},
     ],
     "tooltip": {
-        "title_field": "common_name",
-        "subtitle_field": "scientific_name",
-        "fields": [
-            {"key": "plant_id", "label": "ID"},
-            {"key": "zone", "label": "Zone"},
-            {"key": "status", "label": "Status"},
-            {"key": "propagation_type", "label": "Propagation"},
-            {"key": "source", "label": "Source"},
-            {"key": "planted_date", "label": "Planted"},
-        ],
-        "notes_field": "notes",
+        "title_field": "plant_id",
+        "subtitle_field": "species",
+        "fields": [],
+        "notes_field": "",
     },
 }
 
@@ -50,11 +47,42 @@ logger = logging.getLogger("build_data")
 
 
 def normalize_header(header: str) -> str:
-    """Convert human-friendly headers (e.g. 'Common Name') to snake_case ('common_name')."""
+    """Convert human-friendly headers (e.g. 'Common Name', 'Current Size (dia, m)') to snake_case."""
     cleaned = header.strip().lower()
     cleaned = re.sub(r"[\s\-/]+", "_", cleaned)
     cleaned = re.sub(r"[^a-z0-9_]", "", cleaned)
+    cleaned = re.sub(r"_+", "_", cleaned)
     return cleaned.strip("_")
+
+
+def slugify_species(name: str) -> str:
+    """Convert a species display name to a safe snake_case sprite ID."""
+    cleaned = name.strip().lower()
+    cleaned = re.sub(r"[^a-z0-9]+", "_", cleaned)
+    return cleaned.strip("_")
+
+
+def resolve_status_group(raw_status: str, rules: list[dict[str, Any]]) -> str:
+    """Map detailed status strings (e.g. 'Dead: gopher') to a filter group."""
+    if not rules:
+        return raw_status or "Unknown"
+
+    status_lower = raw_status.strip().lower()
+    default_group = raw_status or "Unknown"
+
+    for rule in rules:
+        group = rule.get("group", "")
+        if rule.get("default"):
+            default_group = group
+            continue
+        for exact in rule.get("match", []):
+            if status_lower == str(exact).strip().lower():
+                return group
+        for prefix in rule.get("prefixes", []):
+            if status_lower.startswith(str(prefix).strip().lower()):
+                return group
+
+    return default_group
 
 
 def load_schema(schema_path: Path) -> dict[str, Any]:
@@ -66,18 +94,19 @@ def load_schema(schema_path: Path) -> dict[str, Any]:
     with schema_path.open("r", encoding="utf-8") as handle:
         user_schema = json.load(handle)
 
-    merged = {
+    return {
         "csv": {**DEFAULT_SCHEMA["csv"], **user_schema.get("csv", {})},
         "statuses": user_schema.get("statuses", DEFAULT_SCHEMA["statuses"]),
         "tooltip": {**DEFAULT_SCHEMA["tooltip"], **user_schema.get("tooltip", {})},
     }
-    return merged
 
 
-def map_header(raw_header: str, csv_cfg: dict[str, Any]) -> str:
-    """Resolve a raw CSV column header using column_map and optional normalization."""
+def map_header(raw_header: str, col_index: int, csv_cfg: dict[str, Any]) -> str:
+    """Resolve a raw CSV column header using blank_first_header_as, column_map, and normalization."""
     stripped = raw_header.strip()
     if not stripped:
+        if col_index == 0 and csv_cfg.get("blank_first_header_as"):
+            return str(csv_cfg["blank_first_header_as"])
         return ""
 
     column_map: dict[str, str] = csv_cfg.get("column_map") or {}
@@ -94,7 +123,7 @@ def map_header(raw_header: str, csv_cfg: dict[str, Any]) -> str:
 
 
 def load_plants_csv(csv_path: Path, csv_cfg: dict[str, Any]) -> dict[str, dict[str, str]]:
-    """Read plants.csv (handling Apple Numbers BOM, blank rows/columns, and header mapping)."""
+    """Read plants.csv (handling Apple Numbers BOM, blank col-0 header, blank rows, and header mapping)."""
     if not csv_path.exists():
         raise FileNotFoundError(f"Missing CSV file: {csv_path}")
 
@@ -111,10 +140,9 @@ def load_plants_csv(csv_path: Path, csv_cfg: dict[str, Any]) -> dict[str, dict[s
             logger.warning("CSV file %s is empty", csv_path)
             return plants_by_id
 
-        mapped_headers = [map_header(h, csv_cfg) for h in raw_headers]
+        mapped_headers = [map_header(h, idx, csv_cfg) for idx, h in enumerate(raw_headers)]
 
         for line_num, raw_row in enumerate(reader, start=2):
-            # Skip completely blank trailing rows often exported by Apple Numbers
             if not any(cell.strip() for cell in raw_row):
                 continue
 
@@ -133,7 +161,6 @@ def load_plants_csv(csv_path: Path, csv_cfg: dict[str, Any]) -> dict[str, dict[s
             if plant_id in plants_by_id:
                 logger.warning("Duplicate %s '%s' at CSV row %d; overwriting", id_col, plant_id, line_num)
 
-            # Ensure canonical 'plant_id' is always present for GeoJSON joining
             row_dict.setdefault("plant_id", plant_id)
             plants_by_id[plant_id] = row_dict
 
@@ -192,6 +219,8 @@ def main() -> int:
     id_col = csv_cfg.get("id_column", "plant_id")
     species_col = csv_cfg.get("species_column", "species_id")
     status_col = csv_cfg.get("status_column", "status")
+    status_group_field = csv_cfg.get("status_group_field", "status_group")
+    status_rules = csv_cfg.get("status_groups", [])
 
     with raw_geojson_path.open("r", encoding="utf-8") as handle:
         raw_geojson = json.load(handle)
@@ -229,10 +258,12 @@ def main() -> int:
                 else:
                     matched_plant_ids.add(plant_id)
                     props.update(csv_row)
-                    if status_col != "status" and status_col in csv_row:
-                        props["status"] = csv_row[status_col]
-                    if species_col != "species_id" and species_col in csv_row:
-                        props["species_id"] = csv_row[species_col]
+                    raw_status = props.get(status_col, "")
+                    props[status_group_field] = resolve_status_group(raw_status, status_rules)
+
+                    if not props.get("species_id"):
+                        raw_species = props.get(species_col, "")
+                        props["species_id"] = slugify_species(raw_species)
 
                     species_id = props.get("species_id", "")
                     if species_id not in icon_cache:
@@ -250,13 +281,26 @@ def main() -> int:
             logger.warning("Unsupported geometry type '%s' at feature index %d; skipping", geom_type, idx)
 
     unmatched_csv_ids = sorted(set(plants_by_id.keys()) - matched_plant_ids)
-    for plant_id in unmatched_csv_ids:
-        logger.warning("CSV %s '%s' has no matching point geometry in %s", id_col, plant_id, raw_geojson_path.name)
+    if unmatched_csv_ids:
+        preview = ", ".join(unmatched_csv_ids[:5])
+        extra = f" (and {len(unmatched_csv_ids) - 5} more)" if len(unmatched_csv_ids) > 5 else ""
+        logger.warning(
+            "%d CSV row(s) have no matching point geometry in %s: %s%s",
+            len(unmatched_csv_ids),
+            raw_geojson_path.name,
+            preview,
+            extra,
+        )
 
     write_json(out_zones_path, {"type": "FeatureCollection", "features": zone_features})
     write_json(out_plants_path, {"type": "FeatureCollection", "features": plant_features})
     write_json(out_schema_path, schema)
 
+    logger.info(
+        "Loaded %d CSV row(s); matched %d point feature(s)",
+        len(plants_by_id),
+        len(matched_plant_ids),
+    )
     logger.info(
         "Built %d zone feature(s) -> %s",
         len(zone_features),
