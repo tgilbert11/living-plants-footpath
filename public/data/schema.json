@@ -1,0 +1,57 @@
+{
+  "csv": {
+    "id_column": "plant_id",
+    "species_column": "species_id",
+    "status_column": "status",
+    "normalize_headers": true,
+    "column_map": {}
+  },
+  "statuses": [
+    {
+      "value": "Alive",
+      "label": "Alive",
+      "color": "#22c55e"
+    },
+    {
+      "value": "Planned/Seeded",
+      "label": "Planned / Seeded",
+      "color": "#f59e0b"
+    },
+    {
+      "value": "Dead",
+      "label": "Dead",
+      "color": "#ef4444"
+    }
+  ],
+  "tooltip": {
+    "title_field": "common_name",
+    "subtitle_field": "scientific_name",
+    "fields": [
+      {
+        "key": "plant_id",
+        "label": "ID"
+      },
+      {
+        "key": "zone",
+        "label": "Zone"
+      },
+      {
+        "key": "status",
+        "label": "Status"
+      },
+      {
+        "key": "propagation_type",
+        "label": "Propagation"
+      },
+      {
+        "key": "source",
+        "label": "Source"
+      },
+      {
+        "key": "planted_date",
+        "label": "Planted"
+      }
+    ],
+    "notes_field": "notes"
+  }
+}

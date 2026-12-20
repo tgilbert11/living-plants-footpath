@@ -2,6 +2,27 @@ const SEASONS = ["winter", "spring", "summer", "fall"];
 const DEFAULT_CENTER = [-122.125, 37.25];
 const DEFAULT_SPAN_MILES = 0.5;
 
+const FALLBACK_SCHEMA = {
+  statuses: [
+    { value: "Alive", label: "Alive", color: "#22c55e" },
+    { value: "Planned/Seeded", label: "Planned / Seeded", color: "#f59e0b" },
+    { value: "Dead", label: "Dead", color: "#ef4444" },
+  ],
+  tooltip: {
+    title_field: "common_name",
+    subtitle_field: "scientific_name",
+    fields: [
+      { key: "plant_id", label: "ID" },
+      { key: "zone", label: "Zone" },
+      { key: "status", label: "Status" },
+      { key: "propagation_type", label: "Propagation" },
+      { key: "source", label: "Source" },
+      { key: "planted_date", label: "Planted" },
+    ],
+    notes_field: "notes",
+  },
+};
+
 function getSpanBounds([lon, lat], spanMiles) {
   const halfMeters = (spanMiles * 1609.344) / 2;
   const latDelta = halfMeters / 111320;
@@ -14,6 +35,7 @@ function getSpanBounds([lon, lat], spanMiles) {
 
 let currentSeason = "spring";
 let plantsData = null;
+let activeSchema = FALLBACK_SCHEMA;
 
 function escapeHtml(value) {
   return String(value ?? "")
@@ -35,6 +57,41 @@ function buildStatusFilter(statuses) {
     return ["==", ["get", "status"], "__none__"];
   }
   return ["in", ["get", "status"], ["literal", statuses]];
+}
+
+function buildStatusColorExpression(statuses) {
+  if (!Array.isArray(statuses) || statuses.length === 0) {
+    return "#94a3b8";
+  }
+  const expr = ["match", ["get", "status"]];
+  for (const item of statuses) {
+    expr.push(item.value, item.color || "#94a3b8");
+  }
+  expr.push("#94a3b8");
+  return expr;
+}
+
+function renderStatusFilters(map, statuses) {
+  const container = document.querySelector(".status-filters");
+  if (!container || !Array.isArray(statuses) || statuses.length === 0) return;
+
+  container.innerHTML = statuses
+    .map(
+      (item) => `
+        <label class="status-item">
+          <input type="checkbox" name="status" value="${escapeHtml(item.value)}" checked />
+          <span class="status-swatch" style="background: ${escapeHtml(item.color || "#94a3b8")}"></span>
+          <span>${escapeHtml(item.label || item.value)}</span>
+        </label>
+      `
+    )
+    .join("");
+
+  container.querySelectorAll('input[name="status"]').forEach((checkbox) => {
+    checkbox.addEventListener("change", () => {
+      applyStatusFilters(map);
+    });
+  });
 }
 
 function updatePlantCount() {
@@ -124,16 +181,20 @@ async function preloadSeasonalIcons(map, geojson) {
   await Promise.all(tasks);
 }
 
-function buildPopupHtml(props) {
-  const common = escapeHtml(props.common_name || props.plant_id || "Plant");
-  const scientific = escapeHtml(props.scientific_name || "");
-  const rows = [
-    ["Zone", props.zone],
-    ["Status", props.status],
-    ["Propagation", props.propagation_type],
-    ["Source", props.source],
-    ["Planted", props.planted_date],
-  ]
+function buildPopupHtml(props, schema) {
+  const tooltipCfg = schema?.tooltip || FALLBACK_SCHEMA.tooltip;
+  const titleKey = tooltipCfg.title_field || "common_name";
+  const subtitleKey = tooltipCfg.subtitle_field || "scientific_name";
+  const notesKey = tooltipCfg.notes_field || "notes";
+  const fields = Array.isArray(tooltipCfg.fields)
+    ? tooltipCfg.fields
+    : FALLBACK_SCHEMA.tooltip.fields;
+
+  const common = escapeHtml(props[titleKey] || props.plant_id || "Plant");
+  const scientific = escapeHtml(props[subtitleKey] || "");
+
+  const rows = fields
+    .map(({ key, label }) => [label || key, props[key]])
     .filter(([, val]) => val !== undefined && val !== null && String(val).trim() !== "")
     .map(
       ([label, val]) =>
@@ -141,9 +202,11 @@ function buildPopupHtml(props) {
     )
     .join("");
 
-  const notes = props.notes
-    ? `<p class="popup-notes">${escapeHtml(props.notes)}</p>`
-    : "";
+  const notesVal = notesKey ? props[notesKey] : "";
+  const notes =
+    notesVal !== undefined && notesVal !== null && String(notesVal).trim() !== ""
+      ? `<p class="popup-notes">${escapeHtml(notesVal)}</p>`
+      : "";
 
   return `
     <div class="popup-header">
@@ -153,35 +216,6 @@ function buildPopupHtml(props) {
     <dl class="popup-meta">${rows}</dl>
     ${notes}
   `;
-}
-
-function fitToFeatures(map, zonesGeojson, plantsGeojson) {
-  const bounds = new maplibregl.LngLatBounds();
-  let hasCoords = false;
-
-  const extendFromCoords = (coords) => {
-    if (!Array.isArray(coords)) return;
-    if (typeof coords[0] === "number" && typeof coords[1] === "number") {
-      bounds.extend([coords[0], coords[1]]);
-      hasCoords = true;
-      return;
-    }
-    for (const item of coords) {
-      extendFromCoords(item);
-    }
-  };
-
-  for (const collection of [zonesGeojson, plantsGeojson]) {
-    for (const feature of collection?.features || []) {
-      if (feature.geometry?.coordinates) {
-        extendFromCoords(feature.geometry.coordinates);
-      }
-    }
-  }
-
-  if (hasCoords) {
-    map.fitBounds(bounds, { padding: 70, maxZoom: 19.5, duration: 0 });
-  }
 }
 
 const map = new maplibregl.Map({
@@ -218,9 +252,10 @@ map.addControl(new maplibregl.NavigationControl(), "top-right");
 
 map.on("load", async () => {
   try {
-    const [zonesRes, plantsRes] = await Promise.all([
+    const [zonesRes, plantsRes, schemaRes] = await Promise.all([
       fetch("public/data/zones.geojson"),
       fetch("public/data/plants_enriched.geojson"),
+      fetch("public/data/schema.json").catch(() => null),
     ]);
 
     if (!zonesRes.ok) throw new Error(`Failed to load zones.geojson (${zonesRes.status})`);
@@ -228,6 +263,13 @@ map.on("load", async () => {
 
     const zonesGeojson = await zonesRes.json();
     plantsData = await plantsRes.json();
+
+    if (schemaRes && schemaRes.ok) {
+      activeSchema = await schemaRes.json();
+    }
+
+    const statuses = activeSchema.statuses || FALLBACK_SCHEMA.statuses;
+    renderStatusFilters(map, statuses);
 
     await preloadSeasonalIcons(map, plantsData);
 
@@ -310,17 +352,7 @@ map.on("load", async () => {
           22,
           16,
         ],
-        "circle-color": [
-          "match",
-          ["get", "status"],
-          "Alive",
-          "#22c55e",
-          "Planned/Seeded",
-          "#f59e0b",
-          "Dead",
-          "#ef4444",
-          "#94a3b8",
-        ],
+        "circle-color": buildStatusColorExpression(statuses),
         "circle-stroke-color": "#ffffff",
         "circle-stroke-width": 2,
         "circle-opacity": 0.92,
@@ -359,16 +391,10 @@ map.on("load", async () => {
 
     updatePlantCount();
 
-    // Wire up interactive UI controls
+    // Wire up season toggle
     document.querySelectorAll(".season-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
         setSeason(map, btn.dataset.season);
-      });
-    });
-
-    document.querySelectorAll('input[name="status"]').forEach((checkbox) => {
-      checkbox.addEventListener("change", () => {
-        applyStatusFilters(map);
       });
     });
 
@@ -385,7 +411,7 @@ map.on("load", async () => {
       const coords = feature.geometry.coordinates.slice();
       popup
         .setLngLat(coords)
-        .setHTML(buildPopupHtml(feature.properties || {}))
+        .setHTML(buildPopupHtml(feature.properties || {}, activeSchema))
         .addTo(map);
     };
 
